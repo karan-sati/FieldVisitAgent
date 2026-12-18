@@ -1,6 +1,6 @@
 import React, {useMemo} from 'react';
-import {ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View} from 'react-native';
-import {SafeAreaView} from 'react-native-safe-area-context';
+import {ActivityIndicator, SafeAreaView, Pressable, ScrollView, StyleSheet, Text, View} from 'react-native';
+import { useSafeAreaInsets} from 'react-native-safe-area-context';
 import {COLORS, getLocalDateKey} from '../constants';
 import {useVisits} from '../context/VisitsContext';
 import VisitCard from '../components/VisitCard';
@@ -13,10 +13,14 @@ export default function TodayVisitsScreen({navigation}) {
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
     [visits],
   );
+  const insets = useSafeAreaInsets();
   const waitingCount = todayVisits.filter(visit => visit.status !== 'synced').length;
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
+    <SafeAreaView style={[styles.safeArea,{
+      paddingTop: insets.top,
+      paddingBottom: insets.bottom,
+    }]} edges={['top', 'left', 'right']}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <View style={styles.masthead}>
           <View style={styles.brandMark}><Text style={styles.brandMarkText}>W</Text></View>

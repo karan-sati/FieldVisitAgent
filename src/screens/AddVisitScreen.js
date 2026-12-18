@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
-import {Alert, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View} from 'react-native';
-import {SafeAreaView} from 'react-native-safe-area-context';
+import {Alert, SafeAreaView,KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View} from 'react-native';
+import { useSafeAreaInsets} from 'react-native-safe-area-context';
 import {COLORS, OUTCOMES} from '../constants';
 import {useVisits} from '../context/VisitsContext';
 
@@ -11,7 +11,7 @@ export default function AddVisitScreen({navigation}) {
   const [notes, setNotes] = useState('');
   const [showOutcomes, setShowOutcomes] = useState(false);
   const [saving, setSaving] = useState(false);
-
+  const insets = useSafeAreaInsets();
   const onSave = async () => {
     if (!shopName.trim()) {
       Alert.alert('Shop name needed', 'Enter the name of the shop to save this visit.');
@@ -33,7 +33,10 @@ export default function AddVisitScreen({navigation}) {
   };
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
+    <SafeAreaView style={[styles.safeArea,{
+      paddingTop: insets.top,
+      paddingBottom: insets.bottom,
+    }]} edges={['top', 'left', 'right']}>
       <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <View style={styles.header}>
